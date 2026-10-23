@@ -1,0 +1,77 @@
+{
+  "common": {
+    "name": "conellocal",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "Initial release: local polling of /neosoft/get/ALL",
+        "de": "Erste Version: lokale Abfrage von /neosoft/get/ALL"
+      }
+    },
+    "titleLang": {
+      "en": "Conel/SYR water softener (local)",
+      "de": "Conel/SYR Enthärtungsanlage (lokal)"
+    },
+    "desc": {
+      "en": "Reads Conel/SYR water softeners through their local HTTP API on port 5333, without the cloud",
+      "de": "Liest Conel/SYR-Enthärtungsanlagen über ihre lokale HTTP-API auf Port 5333 aus, ohne Cloud"
+    },
+    "authors": ["Naetschie"],
+    "keywords": ["conel", "syr", "neosoft", "water softener", "Enthärtung"],
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "conellocal.svg",
+    "extIcon": "https://raw.githubusercontent.com/Naetschie/ioBroker.conellocal/main/admin/conellocal.svg",
+    "readme": "https://github.com/Naetschie/ioBroker.conellocal/blob/main/README.md",
+    "enabled": true,
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "household",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "poll",
+    "adminUI": {
+      "config": "json"
+    },
+    "tier": 2,
+    "dependencies": [{ "js-controller": ">=6.0.11" }]
+  },
+  "native": {
+    "host": "",
+    "port": 5333,
+    "apiPath": "neosoft",
+    "interval": 60,
+    "timeout": 10
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": { "name": "Information" },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Device answers the local API",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "raw",
+      "type": "channel",
+      "common": { "name": "All fields of /get/ALL, unchanged" },
+      "native": {}
+    }
+  ]
+}
