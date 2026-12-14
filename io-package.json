@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "conellocal",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "raw.* states follow the type the device sends (fixes type warnings for getBUZ/getIDS)",
+        "de": "raw.*-States übernehmen den Typ des Geräts (behebt Typ-Warnungen bei getBUZ/getIDS)"
+      },
       "0.1.0": {
         "en": "Initial release: local polling of /neosoft/get/ALL",
         "de": "Erste Version: lokale Abfrage von /neosoft/get/ALL"

@@ -1,6 +1,6 @@
 {
   "name": "iobroker.conellocal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reads Conel/SYR water softeners (NeoSoft family) through their local HTTP API, without the cloud",
   "author": "Naetschie",
   "license": "MIT",

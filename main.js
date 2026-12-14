@@ -48,7 +48,7 @@ class Conellocal extends utils.Adapter {
     constructor(options = {}) {
         super({ ...options, name: "conellocal" });
         this.pollTimer = null;
-        this.knownRaw = new Set();
+        this.knownRaw = new Map(); // raw state id -> common.type in use
         this.failureLogged = false;
         this.on("ready", this.onReady.bind(this));
         this.on("unload", this.onUnload.bind(this));
@@ -123,14 +123,29 @@ class Conellocal extends utils.Adapter {
         }
         for (const [code, rawValue] of Object.entries(data)) {
             const id = `raw.${code.replace(this.FORBIDDEN_CHARS, "_")}`;
+            // null carries no type: keep the object as it is and store null
+            // (valid for every type), so a field that is sometimes null does
+            // not flip its object type on every poll.
+            if (rawValue === null) {
+                if (this.knownRaw.has(id)) await this.setStateAsync(id, null, true);
+                continue;
+            }
             const type = typeof rawValue === "number" ? "number" : typeof rawValue === "boolean" ? "boolean" : "string";
-            if (!this.knownRaw.has(id)) {
-                await this.setObjectNotExistsAsync(id, {
-                    type: "state",
-                    common: { name: code, type, role: "state", read: true, write: false },
-                    native: {},
-                });
-                this.knownRaw.add(id);
+            // getBUZ/getIDS were once created with a different type than the
+            // device sends now, so the object follows the type of the value
+            // instead of keeping the type it was first created with.
+            if (this.knownRaw.get(id) !== type) {
+                const obj = await this.getObjectAsync(id);
+                if (!obj) {
+                    await this.setObjectAsync(id, {
+                        type: "state",
+                        common: { name: code, type, role: "state", read: true, write: false },
+                        native: {},
+                    });
+                } else if (obj.common.type !== type) {
+                    await this.extendObjectAsync(id, { common: { type } });
+                }
+                this.knownRaw.set(id, type);
             }
             await this.setStateAsync(id, type === "string" ? convert(rawValue, "string") : rawValue, true);
         }

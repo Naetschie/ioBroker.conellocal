@@ -45,6 +45,11 @@ Then create an instance and enter the device's IP address in its settings.
 | `info.connection` | – | device answered the last poll |
 | `raw.*` | every field | unchanged, for anything not mapped above |
 
+`raw.*` states take the JSON type the device sends (number, boolean or
+text); if the device changes a field's type, the object's type follows.
+Arrays (`getCMS`, `getLMS`) are stored as JSON text, `null` is stored as
+`null` without changing the type.
+
 Field meanings were confirmed by comparing live values with the Conel Clear
 app's status screen. Not available locally: the micro-leak counter `getNPS`
 and the cloud's 6-hour consumption statistics.
